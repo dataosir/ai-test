@@ -8,6 +8,7 @@ from typing import Any
 
 from app.core.config import Settings
 from app.models.run import Run, RunCreate, Step
+from app.services.adapters import MockAdapter
 from app.services.store import RunStore
 
 NODE_FLOW = [
@@ -64,6 +65,7 @@ class Orchestrator:
     def __init__(self, store: RunStore, settings: Settings) -> None:
         self.store = store
         self.settings = settings
+        self.adapter = MockAdapter()
         self._tasks: dict[str, asyncio.Task[None]] = {}
         self._lock = asyncio.Lock()
 
@@ -174,6 +176,7 @@ class Orchestrator:
         delay = max(0, self.settings.mock_step_delay_ms) / 1000
         started = datetime.now(timezone.utc)
         await asyncio.sleep(delay)
+        await self.adapter.run({"node": node, "runId": run_id})
         async with self._lock:
             run = self.store.get(run_id)
             if run is None or run.status != "running" or run.currentNode != node:

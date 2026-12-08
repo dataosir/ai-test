@@ -11,6 +11,9 @@ class Settings(BaseSettings):
     port: int = 8000
     data_dir: str = "var"
     mock_step_delay_ms: int = 800
+    # Phase 5: when set, prefer MySQL RunStore (see mysql_store_stub)
+    database_url: str = ""
+    auth_mode: str = "debug"  # debug | feishu | sso
 
     @property
     def root(self) -> Path:

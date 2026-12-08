@@ -48,7 +48,7 @@
         "status": "success"
       },
       {
-        "summary": "没有从测试用例判断出 Apifox 业务。已配置：政企园区、灵工平台、招聘平台、系统管理端",
+        "summary": "没有从测试用例判断出 Apifox 业务。已配置：默认业务线、系统管理端",
         "node": "apifox_automation",
         "at": "2026-12-08T07:53:31.390507739Z",
         "mock": false,
@@ -119,7 +119,7 @@
     },
     "apiAutomation": {
       "skillMock": false,
-      "note": "没有从测试用例判断出 Apifox 业务。已配置：政企园区、灵工平台、招聘平台、系统管理端",
+      "note": "没有从测试用例判断出 Apifox 业务。已配置：默认业务线、系统管理端",
       "failedStep": true,
       "passed": 0,
       "failed": 0

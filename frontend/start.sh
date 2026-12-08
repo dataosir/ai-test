@@ -19,5 +19,5 @@ else
   log "依赖已就绪"
 fi
 
-log "启动 UI → http://${HOST}:${PORT}/efficiency/pipeline"
+log "启动 UI → http://${HOST}:${PORT}/workspace"
 exec npm run dev -- --host "$HOST" --port "$PORT"

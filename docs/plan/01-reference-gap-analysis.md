@@ -1,50 +1,35 @@
-# 参考站差距分析
+# 演进差距分析
 
-> 对照：`http://10.9.0.250:8001`（2026-12-08 逆向）  
-> 本仓：EFLab MVP-1
+> 本仓：AILab · AI提效平台  
+> 说明：原「对照外部站点」差距表已转为自有产品演进差距。`docs/reference/` 仅作内部实现参考。
 
-## 1. 总体差异
+## 1. 产品定位差距
 
-| 维度 | 参考站 | EFLab |
-|------|--------|-------|
-| 前端 | Vue 3 + Element Plus | React + Vite |
-| 后端 | Java（Spring 风格 404） | FastAPI |
-| 编排 | 真实 MCP / Skill / 执行器 | Mock Orchestrator |
-| 存储 | 未知（服务端持久化） | 本地 JSON 文件 |
-| 登录 | 飞书扫码（可关） | 调试开放身份 |
+| 维度 | 目标 | 当前 |
+|------|------|------|
+| 品牌 | AILab · AI提效平台 | ✅ |
+| 场景 | PRD / KB / 助手 / 质量 | ✅ Mock 主路径 |
+| 业务专属模块 | 无 | ✅ 已移除 |
 
-## 2. 流水线差距
+## 2. 能力差距
 
-| 能力 | 参考站 | MVP-1 | 备注 |
-|------|--------|-------|------|
-| 创建 run | ✅ | ✅ | 契约对齐 `{url,sourceType,prototypeImages}` |
-| 列表 / 详情 | ✅ | ✅ | 字段对齐 `currentNode/steps/...` |
-| 评审继续 | ✅ | ✅ | `POST .../review` |
-| 飞书/云效解析 | ✅ | Mock | 解析 URL 形态，不拉真实文档 |
-| CaseForge MCP | ✅ | Mock | 生成样例 cases/apiCases/uiCases |
-| UI 执行器 | ✅ | Mock | 填充 passed/failed 计数 |
-| Apifox | ✅ | Mock | |
-| AI Code Review | ✅ | Mock | 默认 skipped |
-| 云效缺陷 | ✅ | Mock | |
-| 测试报告 | ✅ | Mock | markdown 摘要 |
-| 原型上传 | ✅ `/api/prototypes` | ✅ 存本地 | 不驱动真实探索 |
-| 对话记录 | ✅ | ✅ 样例 dialogues | |
+| 能力 | 目标 | 当前 | 备注 |
+|------|------|------|------|
+| 工作台 | 场景聚合 | ✅ | |
+| PRD 分析 | 真实 LLM 摘要 | Mock | 接模型后替换 |
+| 知识问答 | RAG + 引用 | Mock + 本地 KB | |
+| 研发助手 | 仓内工具调用 | Mock 建议操作 | |
+| 质量流水线 | 真实执行器 | Mock Orchestrator | Adapter stub 已备 |
+| AI 配置 | 驱动各场景 | ✅ 本地 JSON | |
+| 登录权限 | SSO + RBAC | debug + audit | |
+| 持久化 | MySQL | JSON | Protocol 已备 |
 
-## 3. 周边模块
+## 3. 模块落地
 
-| 模块 | 参考站 | MVP-1 |
-|------|--------|-------|
-| 测试记录 | ✅ | ✅ |
-| 数据构造 | ✅ 真实造数 | 骨架 + SSE Mock |
-| 用例生成 CaseForge 页 | ✅ | 占位 |
-| UI 自动化页 | ✅ | 占位 |
-| AI 配置 | ✅ | 占位 |
-| 工具台 / 部署 | ✅ | 占位 |
-
-## 4. 优先补齐顺序
-
-1. 流水线契约稳定 + 前端主路径体验  
-2. `/api/prototypes` + CaseForge 生成页  
-3. 适配器接口抽象（Feishu / Yunxiao / UI / Apifox）  
-4. 数据构造接本地业务代码  
-5. 工具与 SSO
+| 模块 | 状态 |
+|------|------|
+| 前端多场景导航 | ✅ |
+| Task API | ✅ |
+| Adapter 协议 | ✅ stub |
+| 环境档案造数 | ✅ |
+| Auth / Audit / MySQL stub | ✅ |

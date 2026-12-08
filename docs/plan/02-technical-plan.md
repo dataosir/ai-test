@@ -4,65 +4,62 @@
 
 ```
 浏览器 (React)
+  │  /workspace /prd /kb /assistant
   │  /efficiency/pipeline|records|data-factory
   │  Vite 代理 /api → :8000
   ▼
-FastAPI
-  ├─ /api/agent/runs*          流水线 CRUD + 评审
-  ├─ /api/agent/data-factory/* 造数会话 / SSE
-  ├─ /api/prototypes           原型上传
-  └─ /api/*                    后续 CaseForge / LLM / 部署
+FastAPI · AILab API
+  ├─ /api/agent/tasks*         跨场景 Task
+  ├─ /api/agent/kb/*           知识问答 SSE
+  ├─ /api/agent/assistant/*    研发助手 SSE
+  ├─ /api/agent/runs*          质量流水线
+  ├─ /api/agent/data-factory/* 造数 SSE
+  ├─ /api/ai-config/*          Prompt/Skill/KB/LLM
+  ├─ /api/env-profiles         环境档案
+  └─ /api/auth/*               登录 / 审计
         │
         ▼
-  Orchestrator（进程内）
+  TaskService + Orchestrator
   ├─ Mock adapters（默认）
-  └─ Real adapters（后续：Feishu / CaseForge MCP / UI / Apifox / Yunxiao）
+  └─ Real adapters（后续）
         │
         ▼
-  RunStore（var/runs/*.json）  → 后续 MySQL
+  JSON stores（tasks / runs / ai_config / env_profiles）
+  → 后续 MySQL（RunStoreProtocol）
 ```
 
 ## 2. 设计原则
 
-1. **契约优先**：对外 JSON 字段名与参考站对齐（`currentNode`、`uiAutomation`、`ok` 包装），降低前端迁移成本。
-2. **编排唯一写入口**：只有 Orchestrator 推进 `currentNode` / `steps` / 产物字段。
-3. **适配器可替换**：每个节点一个 adapter protocol；Mock 与 Real 共享同一 run 模型。
-4. **人工门禁显式**：`case_review` 进入 `review.status=waiting`，必须 `POST /review` 才继续。
-5. **本地可跑**：无 MySQL / Redis 依赖即可演示主路径。
+1. **Scene 优先**：`prd_analysis` / `kb_qa` / `dev_assistant` / `qa_pipeline` 共用 Task 模型。
+2. **编排唯一写入口**：质量场景仅 Orchestrator 推进节点。
+3. **适配器可替换**：`Adapter` 协议；Mock 与 Real 同契约。
+4. **人工门禁显式**：`case_review` 等待 `POST /review`。
+5. **本地可跑**：无 MySQL / Redis 即可演示主路径。
 
 ## 3. 模块划分
 
 | 层 | 路径 | 职责 |
 |----|------|------|
-| API | `backend/app/api/` | HTTP 契约、校验、错误包装 |
-| 模型 | `backend/app/models/` | Run / Step / Case / Session pydantic |
-| 编排 | `backend/app/services/orchestrator.py` | 状态机推进、并发 run 调度 |
-| 存储 | `backend/app/services/store.py` | JSON 持久化 |
-| 适配 | `backend/app/services/adapters/` | Mock / Real |
-| 前端页 | `frontend/src/pages/` | Pipeline / Records / DataFactory / Placeholder |
-| 前端 API | `frontend/src/api/` | fetch 封装 |
+| API | `backend/app/api/` | HTTP 契约 |
+| 模型 | `backend/app/models/` | Run / Task |
+| 编排 | `services/orchestrator.py` / `task_service.py` | 状态推进 |
+| 适配 | `services/adapters/` | Mock / Real stub |
+| 配置 | `services/ai_config_service.py` | Prompt/KB 等 |
+| 前端 | `frontend/src/pages/` | 各场景页 |
 
-## 4. 流水线节点
+## 4. 存储
 
-见 [02-pipeline-state-machine.md](../technical/02-pipeline-state-machine.md)。
+- 默认：`backend/var/**/*.json` + `audit/events.jsonl`
+- Phase 5：实现 `MySqlRunStore`，经 `RunStoreProtocol` 替换
 
-## 5. 存储
+## 5. 前端路由
 
-MVP 使用 `backend/var/runs/{id}.json` 与 `backend/var/prototypes/`。  
-后续迁移 MySQL 时保持 run schema 不变，仅替换 Store 实现。
+- `/workspace` `/prd` `/kb` `/assistant`
+- `/efficiency/pipeline|records|data-factory`（质量场景，路径暂留）
+- `/ai-config/*`
 
-## 6. 前端路由
+## 6. 安全
 
-与参考站路径对齐，便于对照验收：
-
-- `/efficiency/pipeline`
-- `/efficiency/records`
-- `/efficiency/records/:id`
-- `/efficiency/data-factory`
-
-## 7. 安全（后续）
-
-- 飞书 OAuth / 内网 SSO
-- 部署口令头 `X-Deploy-Token`
-- 上传类型/大小校验（已有雏形）
-- 生产关闭匿名调试身份
+- `auth_mode=debug` 默认开放调试身份
+- SSO（飞书等）返回 501 直至配置
+- 审计：`AuditLog` 记录配置与登录事件

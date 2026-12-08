@@ -137,16 +137,16 @@ export function PipelinePage() {
     <div>
       <div className={`page-head${detailMode ? " detail-head" : ""}`}>
         <div>
-          <h1>{detailMode ? "运行详情" : "测试流水线"}</h1>
+          <h1>{detailMode ? "运行详情" : "场景流水线"}</h1>
           {detailMode ? (
             <p>{run?.title || run?.url || "正在读取这次运行"}</p>
           ) : (
-            <p>从飞书 PRD 或云效链接启动一次完整运行。右侧最近运行只展示最新 5 次。</p>
+            <p>从飞书 PRD 或云效链接启动一次质量场景运行。右侧最近运行只展示最新 5 次。</p>
           )}
         </div>
         {detailMode ? (
           <Link className="ghost" to="/efficiency/records">
-            返回测试记录
+            返回运行记录
           </Link>
         ) : null}
       </div>
@@ -268,7 +268,7 @@ export function PipelinePage() {
             ) : null}
           </div>
 
-          <div className="flow-board" aria-label="测试流水线">
+          <div className="flow-board" aria-label="场景流水线">
             {flow.map((phase) => (
               <div className={`flow-card ${phase.state}`} key={phase.id}>
                 <div className="flow-card-head">

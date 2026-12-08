@@ -33,8 +33,8 @@ export function RecordsPage() {
     <div>
       <div className="page-head">
         <div>
-          <h1>测试记录</h1>
-          <p>按运行时间倒序查看全部流水线记录。</p>
+          <h1>运行记录</h1>
+          <p>按运行时间倒序查看全部质量场景流水线记录。</p>
         </div>
         <Link className="primary" to="/efficiency/pipeline">
           新建运行

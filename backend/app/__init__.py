@@ -1,1 +1,1 @@
-"""EFLab backend."""
+"""AILab backend."""

@@ -1,7 +1,7 @@
 [project]
 name = "eflab"
 version = "0.1.0"
-description = "企服测试提效平台（EFLab）"
+description = "AILab · AI提效平台"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

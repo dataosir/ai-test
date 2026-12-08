@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# EFLab 一键启动前后端
+# AILab 一键启动前后端
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

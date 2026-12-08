@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { listEnvProfiles, upsertEnvProfile } from "../api/aiConfig";
 
 type Msg = { role: "user" | "assistant"; content: string };
 type Step = {
@@ -7,8 +8,10 @@ type Step = {
   status: string;
   apis?: Array<{ name: string; request: unknown; response: unknown }>;
 };
+type EnvProfile = { id: string; name: string; baseUrl?: string; branch?: string; description?: string };
 
 const SESSION_KEY = "data-factory-session";
+const ENV_KEY = "data-factory-env";
 
 export function DataFactoryPage() {
   const [sessionId, setSessionId] = useState(() => localStorage.getItem(SESSION_KEY) || "");
@@ -17,12 +20,28 @@ export function DataFactoryPage() {
   const [steps, setSteps] = useState<Step[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [profiles, setProfiles] = useState<EnvProfile[]>([]);
+  const [envId, setEnvId] = useState(() => localStorage.getItem(ENV_KEY) || "");
+  const [newEnvName, setNewEnvName] = useState("");
   const abortRef = useRef<AbortController | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, busy]);
+
+  useEffect(() => {
+    listEnvProfiles()
+      .then((res) => {
+        const items = (res.items || []) as EnvProfile[];
+        setProfiles(items);
+        if (!envId && items[0]) {
+          setEnvId(items[0].id);
+          localStorage.setItem(ENV_KEY, items[0].id);
+        }
+      })
+      .catch((e) => setError(e instanceof Error ? e.message : String(e)));
+  }, []);
 
   useEffect(() => {
     if (!sessionId) return;
@@ -35,6 +54,10 @@ export function DataFactoryPage() {
         const s = data.session;
         setMessages(s.messages || []);
         setSteps(s.steps || []);
+        if (s.envProfileId) {
+          setEnvId(s.envProfileId);
+          localStorage.setItem(ENV_KEY, s.envProfileId);
+        }
       })
       .catch(() => {
         localStorage.removeItem(SESSION_KEY);
@@ -51,6 +74,16 @@ export function DataFactoryPage() {
     setError("");
   }
 
+  async function addProfile() {
+    if (!newEnvName.trim()) return;
+    const res = await upsertEnvProfile({ name: newEnvName.trim(), branch: "main", baseUrl: "", description: "" });
+    const item = res.item as EnvProfile;
+    setProfiles((p) => [item, ...p]);
+    setEnvId(item.id);
+    localStorage.setItem(ENV_KEY, item.id);
+    setNewEnvName("");
+  }
+
   async function send() {
     const text = input.trim();
     if (!text || busy) return;
@@ -61,6 +94,7 @@ export function DataFactoryPage() {
 
     const ac = new AbortController();
     abortRef.current = ac;
+    const profile = profiles.find((p) => p.id === envId);
     try {
       const res = await fetch("/api/agent/data-factory/chat/stream", {
         method: "POST",
@@ -69,7 +103,12 @@ export function DataFactoryPage() {
           Accept: "text/event-stream",
         },
         signal: ac.signal,
-        body: JSON.stringify({ sessionId: sessionId || null, message: text, baseUrl: "" }),
+        body: JSON.stringify({
+          sessionId: sessionId || null,
+          message: text,
+          baseUrl: profile?.baseUrl || "",
+          envProfileId: envId || null,
+        }),
       });
       if (!res.ok || !res.body) throw new Error(`请求失败 HTTP ${res.status}`);
       const reader = res.body.getReader();
@@ -133,18 +172,45 @@ export function DataFactoryPage() {
       <div className="page-head">
         <div>
           <h1>数据构造</h1>
-          <p>按本地 csp-staffing 代码造数。步骤按页面操作记录（登录、切换企业、发布需求、审核）。</p>
+          <p>按可配置的业务环境档案对话造数。步骤按页面操作记录接口入参与返回。</p>
         </div>
         <button type="button" className="ghost" onClick={reset}>
           新对话
         </button>
       </div>
       {error ? <p className="agent-error">{error}</p> : null}
+      <div className="filters" style={{ marginBottom: 12 }}>
+        <select
+          className="agent-input"
+          style={{ width: "auto", minWidth: 180 }}
+          value={envId}
+          onChange={(e) => {
+            setEnvId(e.target.value);
+            localStorage.setItem(ENV_KEY, e.target.value);
+          }}
+        >
+          {profiles.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.name}
+            </option>
+          ))}
+        </select>
+        <input
+          className="agent-input"
+          style={{ width: 180 }}
+          placeholder="新环境档案名"
+          value={newEnvName}
+          onChange={(e) => setNewEnvName(e.target.value)}
+        />
+        <button type="button" className="ghost" onClick={() => void addProfile()}>
+          添加环境
+        </button>
+      </div>
       <div className="df-layout">
         <section className="df-chat">
           <div className="df-messages">
             {!messages.length ? (
-              <p className="muted">从一句话开始造数。例如：帮我在测试环境造一条数据。</p>
+              <p className="muted">从一句话开始造数。例如：帮我在业务环境造一条数据。</p>
             ) : null}
             {messages.map((m, i) => (
               <div className={`bubble ${m.role}`} key={`${m.role}-${i}`}>

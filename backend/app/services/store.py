@@ -8,6 +8,8 @@ from app.models.run import Run
 
 
 class RunStore:
+    """JSON RunStore. Swap for MySQL via RunStoreProtocol without changing Orchestrator."""
+
     def __init__(self, root: Path) -> None:
         self.root = root
         self.runs_dir = root / "runs"

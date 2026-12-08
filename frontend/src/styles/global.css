@@ -403,6 +403,52 @@ select.agent-input {
   max-width: 720px;
 }
 
+.scene-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.scene-card {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(28, 36, 48, 0.88);
+  padding: 16px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.scene-card:hover {
+  border-color: #3d5168;
+  transform: translateY(-1px);
+}
+
+.scene-card h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.scene-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.section-title {
+  margin: 8px 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.history-item-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+
 .df-layout {
   display: grid;
   grid-template-columns: 1fr 320px;
