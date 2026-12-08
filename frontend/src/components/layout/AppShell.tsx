@@ -58,7 +58,10 @@ export function AppShell() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <div className="brand">AILab · AI提效平台</div>
+        <div className="brand">
+          AILab
+          <span className="brand-sub">AI 提效平台</span>
+        </div>
         {groups.map((g) => (
           <div className="nav-group" key={g.title}>
             <div className="nav-group-title">{g.title}</div>
