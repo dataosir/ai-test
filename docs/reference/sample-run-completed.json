@@ -1,0 +1,244 @@
+{
+  "ok": true,
+  "run": {
+    "id": "run-d01661e24372",
+    "status": "completed",
+    "url": "原型：https://hire-rpo.ai.studio/\n需求文档：https://wanlianyida.feishu.cn/wiki/WwvFwySrfiU4dIkbnYncY6B2njg\n调整清单：https://wanlianyida.feishu.cn/wiki/FXPQwP9OwilNTJkNTcjcpVH2n3c\n技术文档：https://wanlianyida.feishu.cn/wiki/DR8iwIdrBiTwmEkqPVDcUUPknfh?from=from_parent_docx",
+    "sourceType": "feishu",
+    "currentNode": "__END__",
+    "error": null,
+    "createdAt": "2026-12-08T07:06:15.510972037Z",
+    "updatedAt": "2026-12-08T07:53:32.876857149Z",
+    "title": "",
+    "steps": [
+      {
+        "summary": "已识别为飞书 PRD，文档 hire-rpo.ai.studio",
+        "node": "parse_input",
+        "at": "2026-12-08T07:06:15.973722670Z",
+        "mock": false,
+        "title": "识别需求",
+        "durationMs": 403,
+        "status": "success"
+      },
+      {
+        "summary": "CaseForge MCP 已完成。飞书用例 https://wanlianyida.feishu.cn/wiki/WCQUwDXZ5iLj1MkMOFNcZZUrnJg。已从飞书思维导图读出 122 条 生成 122 条",
+        "node": "caseforge",
+        "at": "2026-12-08T07:14:19.868326334Z",
+        "mock": false,
+        "title": "Caseforge 生成用例",
+        "durationMs": 483870,
+        "status": "success"
+      },
+      {
+        "summary": "已读取 UI 用例 30 条、API 接口用例 2 条；手工用例 122 条已同步。",
+        "node": "case_review",
+        "at": "2026-12-08T07:17:02.018609817Z",
+        "mock": false,
+        "title": "用例评审",
+        "durationMs": 162046,
+        "status": "success"
+      },
+      {
+        "summary": "task 8d5094f96d1a：脚本 29/30 条就绪，通过 7，失败 22",
+        "node": "ui_automation",
+        "at": "2026-12-08T07:53:15.604451981Z",
+        "mock": false,
+        "title": "UI 自动化",
+        "durationMs": 1989996,
+        "status": "success"
+      },
+      {
+        "summary": "没有从测试用例判断出 Apifox 业务。已配置：政企园区、灵工平台、招聘平台、系统管理端",
+        "node": "apifox_automation",
+        "at": "2026-12-08T07:53:31.390507739Z",
+        "mock": false,
+        "title": "Apifox 接口自动化",
+        "durationMs": 15784,
+        "status": "failed"
+      },
+      {
+        "summary": "未识别到代码仓库",
+        "node": "code_review_automation",
+        "at": "2026-12-08T07:53:31.823261497Z",
+        "mock": false,
+        "title": "AI Code Review",
+        "durationMs": 432,
+        "status": "skipped"
+      },
+      {
+        "summary": "按 Skill「yunxiao-bug-submit」无失败项，未提交缺陷；另有 23 条 UI 失败（登录/定位/断言）待人工确认，未自动提单",
+        "node": "submit_bugs",
+        "at": "2026-12-08T07:53:32.292939252Z",
+        "mock": false,
+        "title": "云效提交缺陷",
+        "durationMs": 400,
+        "status": "success"
+      },
+      {
+        "summary": "按 Skill「test-report」和规范 TES-REPORT-1 生成",
+        "node": "write_report",
+        "at": "2026-12-08T07:53:32.758858641Z",
+        "mock": true,
+        "title": "生成测试报告",
+        "durationMs": 403,
+        "status": "success"
+      }
+    ],
+    "requirement": {
+      "summary": "飞书用例：https://wanlianyida.feishu.cn/wiki/WCQUwDXZ5iLj1MkMOFNcZZUrnJg\n平台 RPO人力外包平台 未配置云效用例库（repo / 根目录），已跳过；飞书思维导图不受影响，需要时再配",
+      "sourceLabel": "飞书 PRD",
+      "docId": "hire-rpo.ai.studio",
+      "wikiUrl": "https://wanlianyida.feishu.cn/wiki/WCQUwDXZ5iLj1MkMOFNcZZUrnJg",
+      "source": "feishu",
+      "url": "原型：https://hire-rpo.ai.studio/\n需求文档：https://wanlianyida.feishu.cn/wiki/WwvFwySrfiU4dIkbnYncY6B2njg\n调整清单：https://wanlianyida.feishu.cn/wiki/FXPQwP9OwilNTJkNTcjcpVH2n3c\n技术文档：https://wanlianyida.feishu.cn/wiki/DR8iwIdrBiTwmEkqPVDcUUPknfh?from=from_parent_docx",
+      "taskId": "8d5094f96d1a"
+    },
+    "review": {
+      "status": "done",
+      "summary": "已读取 UI 用例 30 条、API 接口用例 2 条；手工用例 122 条已同步。"
+    },
+    "cases_count": 122,
+    "apiCases_count": 2,
+    "uiCases_count": 30,
+    "uiAutomation": {
+      "server": "ui-automation",
+      "total": 30,
+      "business": {
+        "environmentId": "49172190",
+        "name": "招聘平台",
+        "id": "csp-recruit",
+        "matchedBy": "model",
+        "projectId": "8719238"
+      },
+      "pending": 0,
+      "mock": false,
+      "executed": true,
+      "passed": 7,
+      "failed": 22,
+      "taskId": "8d5094f96d1a"
+    },
+    "apiAutomation": {
+      "skillMock": false,
+      "note": "没有从测试用例判断出 Apifox 业务。已配置：政企园区、灵工平台、招聘平台、系统管理端",
+      "failedStep": true,
+      "passed": 0,
+      "failed": 0
+    },
+    "bugs": {
+      "skillMock": false,
+      "bugs": "count=0",
+      "note": "无失败项，未提交缺陷；另有 23 条 UI 失败（登录/定位/断言）待人工确认，未自动提单",
+      "submitted": 0,
+      "skill": "yunxiao-bug-submit",
+      "mock": false
+    },
+    "codeReview": {
+      "p0": 0,
+      "server": "code-review",
+      "backendRepo": "",
+      "p1": 0,
+      "note": "未识别到代码仓库：未找到平台 'RPO人力外包平台' 的后端仓库，且知识库也未匹配到",
+      "p2": 0,
+      "bugCount": 0,
+      "commitCount": 0,
+      "fileCount": 0,
+      "issueCount": 0,
+      "platform": "RPO人力外包平台",
+      "skipped": true,
+      "mock": false
+    },
+    "report": {
+      "skillMock": true,
+      "summary": "{'conclusion': '不通过', 'total': 122, 'requirementTitle': '', 'blocked': 0, 'bugCount': 0, 'risk': '中', 'passed': 7, 'failed': 22}",
+      "specVersion": "TES-REPORT-1",
+      "skill": "test-report",
+      "markdown": "# 测试报告\n\n## 1. 基本信息\n\n| 字段 | 内容 |\n| --- | --- |\n| 报告编号 | RPT-run-d01661e24372 |\n| 规范版本 | TES-REPORT-1 |\n| 需求来源 | 飞书 PRD |\n| 需求标题 |  |\n| 文档标识 | hire-rpo.ai.studio |\n| 文档链接 | 原型：https://hire-rpo.ai.studio/\n需求文档：https://wanlianyida.feishu.cn/wiki/WwvFwySrfiU4dIkbnYncY6B2njg\n调整清单：https://wanlianyida.feishu.cn/wiki/FXPQwP9OwilNTJkNTcjcpVH2n3c\n技术文档：https://wanlianyida.feishu.cn/wiki/DR8iwIdrBiTwmEkqPVDcUUPknfh?from=from_parent_docx |\n| 生成时间 | 2026-12-08T07:53:32.755647347Z |\n| 执行器 | qa-agent |\n| 环境 | mo",
+      "mock": true
+    },
+    "dialogues_count": 87,
+    "sample_case": {
+      "module": "",
+      "expected": "候选阶段正常变为面试中；不展开短信表单；不生成面试短信通知记录",
+      "id": "CF-001",
+      "precondition": "项目与职位进行中；候选人手机号有效",
+      "title": "推进至面试中未勾选同步发送时不产生短信记录",
+      "priority": "P3",
+      "steps": [
+        "勾选候选人推进至「面试中」→不勾选「同时发送面试通知短信」→完成推进"
+      ]
+    },
+    "sample_api_case": {
+      "request": "{}",
+      "path": "/recruit/entp/candidate/stageCount",
+      "method": "post",
+      "expected": "HTTP 200 且 code=0，返回各招聘阶段数量之和等于末尾“全部”总计项数量",
+      "id": "CF-001",
+      "title": "系统管理端/我的简历数：各阶段Tab计数合计等于全部总计项"
+    },
+    "sample_ui_case": {
+      "side": "招聘端",
+      "account_role": "rpo_consultant",
+      "serial_number": "",
+      "task_id": "8d5094f96d1a",
+      "title": "交付管理/面试短信通知：推进至面试中未勾选同步发送不产生短信记录",
+      "priority": "P3",
+      "steps": [
+        {
+          "action": "goto",
+          "value": "",
+          "target": "/recruit/entp/rpo/delivery"
+        },
+        {
+          "action": "click",
+          "value": "",
+          "target": "交付管理列表/待推荐 Tab"
+        },
+        {
+          "action": "click",
+          "value": "",
+          "target": "候选人行/阶段推进按钮"
+        },
+        {
+          "action": "click",
+          "value": "",
+          "target": "阶段推进弹窗/推进至面试中"
+        },
+        {
+          "action": "click",
+          "value": "",
+          "target": "阶段推进弹窗/确认按钮"
+        }
+      ],
+      "platform": "RPO人力外包平台",
+      "requirement_id": "WwvFwySrfiU4dIkbnYncY6B2njg 等 3 篇",
+      "excluded": [
+        {
+          "detail": "",
+          "type": "api"
+        }
+      ],
+      "route": "/recruit/entp/rpo/delivery",
+      "preconditions": "已登录具备交付管理权限的账号；需前置构造：进行中的项目与进行中的职位，且当前职位下存在手机号有效的待推荐候选人；入口说明：交付管理列表默认路由 /recruit/entp/rpo/delivery",
+      "case_key": "ui:8d5094f96d1a:1",
+      "id": "UI-001",
+      "assertions": [
+        {
+          "expected": "面试中",
+          "type": "text",
+          "target": "候选人行/当前阶段"
+        },
+        {
+          "expected": "",
+          "type": "hidden",
+          "target": "阶段推进弹窗/面试短信表单"
+        },
+        {
+          "expected": "0",
+          "type": "count",
+          "target": "候选人详情/面试短信通知记录行"
+        }
+      ],
+      "module_name": "交付管理/面试短信通知"
+    }
+  }
+}
